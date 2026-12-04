@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Sitio educativo sobre las matemáticas, su importancia y sus aplicaciones en la vida cotidiana.">
+
+<title>Matemáticas | Comprendiendo nuestro mundo</title>
+
+<style>
+
+/* CONFIGURACION GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --azul: #12345a;
+    --azul-claro: #2367a5;
+    --celeste: #eaf3fc;
+    --blanco: #ffffff;
+    --gris: #f4f7fb;
+    --texto: #334155;
+    --amarillo: #f4c95d;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gris);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 22px 6%;
+}
+
+.encabezado {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--amarillo);
+}
+
+/* MENU */
+
+nav {
+    background: #1c4d7c;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px #00000020;
+}
+
+.menu {
+    max-width: 1150px;
+    margin: auto;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: var(--amarillo);
+}
+
+/* PORTADA */
+
+.hero {
+    background: linear-gradient(135deg, #12345a, #2675b6);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero-contenido {
+    max-width: 850px;
+    margin: auto;
+}
+
+.etiqueta {
+    color: var(--amarillo);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: 39px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 700px;
+    margin: auto;
+    color: #e4effb;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 27px;
+    background: var(--amarillo);
+    color: var(--azul);
+    padding: 13px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background: white;
+}
+
+/* CONTENIDO */
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+section {
+    background: white;
+    margin: 28px 0;
+    padding: 32px;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px #152b4510;
+    scroll-margin-top: 80px;
+}
+
+.titulo-seccion {
+    color: var(--azul);
+    font-size: 25px;
+    margin-bottom: 17px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e7eef6;
+}
+
+.subtitulo {
+    color: var(--azul-claro);
+    margin: 20px 0 8px;
+}
+
+p {
+    margin-bottom: 13px;
+}
+
+strong {
+    color: var(--azul);
+}
+
+/* TARJETAS */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.tarjeta {
+    background: var(--celeste);
+    padding: 20px;
+    border-radius: 10px;
+    border-bottom: 4px solid var(--azul-claro);
+}
+
+.tarjeta h3 {
+    color: var(--azul);
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.icono {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+/* IMPORTANCIA */
+
+.lista {
+    padding-left: 23px;
+}
+
+.lista li {
+    margin: 10px 0;
+}
+
+/* EJEMPLOS */
+
+.ejemplo {
+    background: #f2f7fd;
+    border-left: 5px solid var(--azul-claro);
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 7px;
+}
+
+.operacion {
+    background: white;
+    display: inline-block;
+    padding: 9px 15px;
+    margin-top: 9px;
+    border-radius: 6px;
+    color: var(--azul);
+    font-weight: bold;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    background: #eaf3fc;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background: var(--azul);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 6px;
+    color: #dce9f5;
+}
+
+footer strong {
+    color: var(--amarillo);
+}
+
+/* BOTON SUBIR */
+
+.subir {
+    position: fixed;
+    bottom: 18px;
+    right: 17px;
+    background: var(--azul-claro);
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 50%;
+    font-weight: bold;
+    box-shadow: 0 3px 10px #00000030;
+}
+
+/* ADAPTACION A CELULARES */
+
+@media(max-width: 650px) {
+
+    .encabezado {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .menu {
+        gap: 9px 13px;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 21px 17px;
+        margin: 19px 0;
+    }
+
+    .titulo-seccion {
+        font-size: 22px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body id="inicio">
+
+<!-- ENCABEZADO -->
+
+<header>
+    <div class="encabezado">
+        <div class="logo">MATE<span>MÁTICAS</span></div>
+        <div>EDUCACIÓN Y CONOCIMIENTO</div>
+    </div>
+</header>
+
+<!-- NAVEGACION -->
+
+<nav>
+    <div class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#concepto">¿Qué son?</a>
+        <a href="#importancia">Importancia</a>
+        <a href="#ramas">Ramas</a>
+        <a href="#cotidiana">Vida cotidiana</a>
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#conclusion">Conclusión</a>
+    </div>
+</nav>
+
+<!-- PORTADA -->
+
+<div class="hero">
+    <div class="hero-contenido">
+
+        <div class="etiqueta">
+            DESCUBRE EL MUNDO DE LAS MATEMÁTICAS
+        </div>
+
+        <h1>Las matemáticas están en todas partes</h1>
+
+        <p>
+        Comprende qué son las matemáticas, descubre
+        su importancia y conoce cómo las utilizamos
+        todos los días en nuestras actividades.
+        </p>
+
+        <a href="#concepto" class="boton">
+            COMENZAR A EXPLORAR
+        </a>
+
+    </div>
+</div>
+
+<main class="contenedor">
+
+<!-- SECCION 1 -->
+
+<section id="concepto">
+
+    <h2 class="titulo-seccion">
+        01. ¿Qué son las matemáticas?
+    </h2>
+
+    <p>
+    Las matemáticas son una ciencia que estudia los
+    números, las cantidades, las formas, las estructuras
+    y las relaciones entre diferentes elementos.
+    </p>
+
+    <p>
+    A través de ellas podemos representar situaciones,
+    realizar cálculos, identificar patrones y resolver
+    problemas mediante el razonamiento lógico.
+    </p>
+
+    <p>
+    Las matemáticas no se limitan únicamente a realizar
+    operaciones. También nos permiten analizar información,
+    comprender nuestro entorno y encontrar soluciones
+    a diferentes situaciones.
+    </p>
+
+    <h3 class="subtitulo">Características principales</h3>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <div class="icono">🔢</div>
+            <h3>Precisión</h3>
+            <p>
+            Permiten expresar cantidades y resultados
+            de manera clara y exacta.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🧠</div>
+            <h3>Razonamiento</h3>
+            <p>
+            Desarrollan la capacidad de pensar,
+            analizar y encontrar soluciones.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">📐</div>
+            <h3>Organización</h3>
+            <p>
+            Ayudan a ordenar información, reconocer
+            patrones y establecer relaciones.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECCION 2 -->
+
+<section id="importancia">
+
+    <h2 class="titulo-seccion">
+        02. Importancia de las matemáticas
+    </h2>
+
+    <p>
+    Las matemáticas son fundamentales para el desarrollo
+    individual y social. Su aprendizaje proporciona
+    conocimientos y habilidades que utilizamos durante
+    toda nuestra vida.
+    </p>
+
+    <h3 class="subtitulo">
+        ¿Por qué son importantes?
+    </h3>
+
+    <ul class="lista">
+
+        <li>
+        <strong>Desarrollan el pensamiento lógico:</strong>
+        ayudan a analizar situaciones y comprender
+        diferentes problemas.
+        </li>
+
+        <li>
+        <strong>Facilitan la toma de decisiones:</strong>
+        permiten comparar opciones y evaluar resultados.
+        </li>
+
+        <li>
+        <strong>Favorecen la economía personal:</strong>
+        ayudan a administrar el dinero y organizar gastos.
+        </li>
+
+        <li>
+        <strong>Impulsan la ciencia y tecnología:</strong>
+        son esenciales para la investigación,
+        programación e innovación.
+        </li>
+
+        <li>
+        <strong>Mejoran la resolución de problemas:</strong>
+        proporcionan herramientas para encontrar
+        procedimientos y soluciones.
+        </li>
+
+        <li>
+        <strong>Contribuyen a la educación:</strong>
+        permiten adquirir conocimientos útiles
+        en diferentes áreas académicas.
+        </li>
+
+    </ul>
+
+</section>
+
+<!-- SECCION 3 -->
+
+<section id="ramas">
+
+    <h2 class="titulo-seccion">
+        03. Principales ramas de las matemáticas
+    </h2>
+
+    <p>
+    Las matemáticas se dividen en diferentes ramas.
+    Cada una estudia aspectos específicos y tiene
+    aplicaciones particulares.
+    </p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <div class="icono">➕</div>
+            <h3>Aritmética</h3>
+            <p>
+            Estudia los números y las operaciones
+            básicas: suma, resta, multiplicación
+            y división.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🔠</div>
+            <h3>Álgebra</h3>
+            <p>
+            Utiliza números, letras y símbolos
+            para representar cantidades y resolver
+            ecuaciones.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">📐</div>
+            <h3>Geometría</h3>
+            <p>
+            Estudia las figuras, las dimensiones,
+            las superficies, los ángulos y el espacio.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">📊</div>
+            <h3>Estadística</h3>
+            <p>
+            Organiza, representa, analiza e interpreta
+            datos para obtener conclusiones.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🎲</div>
+            <h3>Probabilidad</h3>
+            <p>
+            Estudia las posibilidades de que ocurra
+            un acontecimiento.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECCION 4 -->
+
+<section id="cotidiana">
+
+    <h2 class="titulo-seccion">
+        04. ¿Cómo se aplican en la vida cotidiana?
+    </h2>
+
+    <p>
+    Las matemáticas están presentes en muchas actividades
+    que realizamos diariamente. Algunas veces las utilizamos
+    de manera consciente y otras sin darnos cuenta.
+    </p>
+
+    <div class="ejemplo">
+
+        <h3>🛒 Compras y economía</h3>
+
+        <p>
+        Cuando compramos productos necesitamos sumar
+        precios, calcular descuentos, comparar costos
+        y revisar el dinero que recibimos de cambio.
+        </p>
+
+        <div class="operacion">
+        Ejemplo: $150 + $80 = $230
+        </div>
+
+        <p>
+        Si pagamos con $300, recibimos $70 de cambio.
+        </p>
+
+    </div>
+
+    <div class="ejemplo">
+
+        <h3>🍳 Cocina y alimentación</h3>
+
+        <p>
+        Utilizamos medidas y cantidades para preparar
+        alimentos. También calculamos proporciones
+        cuando modificamos el número de porciones.
+        </p>
+
+        <div class="operacion">
+        Ejemplo: 2 tazas × 2 = 4 tazas
+        </div>
+
+        <p>
+        Si una receta necesita 2 tazas de harina para
+        4 personas, para 8 personas necesitaremos
+        4 tazas.
+        </p>
+
+    </div>
+
+    <div class="ejemplo">
+
+        <h3>🚗 Transporte y viajes</h3>
+
+        <p>
+        Calculamos distancias, tiempos, velocidades
+        y consumo de combustible para organizar
+        nuestros desplazamientos.
+        </p>
+
+        <div class="operacion">
+        Ejemplo: 60 km ÷ 2 horas = 30 km/h
+        </div>
+
+        <p>
+        Si recorremos 60 kilómetros en 2 horas,
+        nuestra velocidad promedio es de 30 km/h.
+        </p>
+
+    </div>
+
+    <div class="ejemplo">
+
+        <h3>🏠 Hogar y servicios</h3>
+
+        <p>
+        Las matemáticas permiten organizar los gastos
+        familiares, calcular recibos y distribuir
+        el presupuesto del hogar.
+        </p>
+
+        <div class="operacion">
+        Ejemplo: $500 + $300 + $200 = $1,000
+        </div>
+
+        <p>
+        Podemos sumar los gastos de diferentes servicios
+        para conocer el total mensual.
+        </p>
+
+    </div>
+
+    <div class="ejemplo">
+
+        <h3>📚 Escuela y educación</h3>
+
+        <p>
+        Las utilizamos al resolver ejercicios,
+        calcular calificaciones, medir objetos,
+        elaborar gráficas y analizar resultados.
+        </p>
+
+        <div class="operacion">
+        Ejemplo: (8 + 9 + 10) ÷ 3 = 9
+        </div>
+
+        <p>
+        El promedio de tres calificaciones de
+        8, 9 y 10 es 9.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SECCION 5 -->
+
+<section id="aplicaciones">
+
+    <h2 class="titulo-seccion">
+        05. ¿Dónde utilizamos más las matemáticas?
+    </h2>
+
+    <p>
+    Además de nuestras actividades cotidianas,
+    las matemáticas son indispensables en diferentes
+    profesiones, actividades económicas y áreas
+    del conocimiento.
+    </p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <div class="icono">🏗️</div>
+            <h3>Construcción</h3>
+            <p>
+            Para elaborar planos, calcular superficies,
+            medir terrenos y determinar materiales.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🏥</div>
+            <h3>Medicina</h3>
+            <p>
+            Para interpretar estadísticas, realizar
+            mediciones y calcular cantidades en
+            procedimientos médicos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">💻</div>
+            <h3>Tecnología</h3>
+            <p>
+            Para desarrollar programas, videojuegos,
+            sistemas informáticos e inteligencia artificial.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🏢</div>
+            <h3>Empresas y trabajo</h3>
+            <p>
+            Para administrar inventarios, presupuestos,
+            salarios, horarios y producción.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌱</div>
+            <h3>Agricultura</h3>
+            <p>
+            Para calcular superficies, cantidades
+            de semillas, producción y recursos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌍</div>
+            <h3>Ciencia</h3>
+            <p>
+            Para analizar fenómenos naturales,
+            investigar y representar resultados.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECCION 6 -->
+
+<section id="conclusion">
+
+    <h2 class="titulo-seccion">
+        06. Conclusión
+    </h2>
+
+    <div class="conclusion">
+
+        <p>
+        Las matemáticas son una herramienta esencial
+        para comprender el mundo que nos rodea. Su
+        importancia va mucho más allá de los números
+        y las operaciones, ya que nos permiten
+        desarrollar el pensamiento lógico, analizar
+        información y resolver problemas.
+        </p>
+
+        <p>
+        Las utilizamos constantemente en nuestras
+        actividades personales, académicas y laborales,
+        desde administrar nuestro dinero hasta utilizar
+        la tecnología y comprender fenómenos científicos.
+        </p>
+
+        <p>
+        Por ello, aprender matemáticas no solamente
+        significa adquirir conocimientos escolares,
+        sino también desarrollar habilidades que nos
+        ayudan a enfrentar situaciones reales y tomar
+        mejores decisiones.
+        </p>
+
+    </div>
+
+</section>
+
+</html>
